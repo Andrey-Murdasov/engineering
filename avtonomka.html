@@ -89,13 +89,76 @@
   </div>
 </div>
 
-<footer>
-  <div class="container">
-    <p class="credits copyright text-muted">&copy; 2026 <a href="index.html">Андрей Мурдасов</a></p>
+<footer style="background-color: #f8f9fa; border-top: 3px solid #333333; padding: 35px 0 25px 0; margin-top: 50px; text-align: left; color: #222222;">
+  <div class="container" style="max-width: 960px;">
+    <div class="row">
+      
+      <!-- Левая колонка: География и услуги -->
+      <div class="col-md-6" style="margin-bottom: 20px;">
+        <h4 style="margin-top: 0; font-weight: bold;">Инженерное бюро Андрея Мурдасова</h4>
+        <p style="font-size: 14px; margin-bottom: 8px;">
+          📍 <strong>Регион работы:</strong> Краснодарский край, г. Сочи (Центральный, Хостинский, Адлерский районы, пгт Сириус, Красная Поляна).
+        </p>
+        <p style="font-size: 14px; margin-bottom: 8px;">
+          📐 <strong>Удаленно по РФ:</strong> Проектирование ЭОМ, расчет нагрузок и обмерные планы.
+        </p>
+        <p style="font-size: 14px; margin-bottom: 0;">
+          🕒 <strong>График:</strong> Пн–Сб с 09:00 до 20:00
+        </p>
+      </div>
+
+      <!-- Правая колонка: Кнопки связи -->
+      <div class="col-md-6" style="margin-bottom: 20px;">
+        <h4 style="margin-top: 0; font-weight: bold;">Быстрая связь с инженером</h4>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+          <a href="https://t.me/murdasov_bot" target="_blank" rel="noopener" style="padding: 7px 14px; background-color: #24A1DE; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 14px; border: 2px solid #333333; box-shadow: 3px 3px 0px #333333;">
+            ✈ Telegram
+          </a>
+          <a href="https://max.ru/se15066291_bot" target="_blank" rel="noopener" style="padding: 7px 14px; background-color: #5C45FF; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 14px; border: 2px solid #333333; box-shadow: 3px 3px 0px #333333;">
+            🌀 MAX
+          </a>
+          <a href="https://wa.me/79654751177" target="_blank" rel="noopener" style="padding: 7px 14px; background-color: #25D366; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 14px; border: 2px solid #333333; box-shadow: 3px 3px 0px #333333;">
+            💬 WhatsApp
+          </a>
+        </div>
+
+        <!-- Кнопка показа телефона -->
+        <div>
+          <button class="show-phone-btn" onclick="revealFooterPhone(this)" style="padding: 7px 14px; background-color: #db5323; color: #ffffff; font-weight: bold; font-size: 14px; border: 2px solid #333333; box-shadow: 3px 3px 0px #333333; cursor: pointer;">
+            📞 Показать телефон
+          </button>
+          <span class="footer-phone-box" style="display: none; font-weight: bold; font-size: 16px;"></span>
+        </div>
+      </div>
+
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #cccccc; margin: 15px 0;">
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; font-size: 13px; color: #666666;">
+      <span>&copy; 2026 Андрей Мурдасов — Инженерия и Электрика в Сочи</span>
+      <div style="display: flex; gap: 15px;">
+        <a href="index.html" style="color: #333333; text-decoration: underline;">Главная</a>
+        <a href="contacts.html" style="color: #333333; text-decoration: underline;">Все контакты</a>
+      </div>
+    </div>
   </div>
 </footer>
 
-<script src="js/bootstrap.bundle.min.js"></script>
-<script src="js/projects.js"></script>
-</body>
-</html>
+<script>
+function revealFooterPhone(btn) {
+  const p1 = "+7";
+  const p2 = " (965) "; // ваши 3 цифры кода
+  const p3 = "475-";    // первые 3 цифры
+  const p4 = "11-77";   // последние 4 цифры
+  
+  const fullDisplay = p1 + p2 + p3 + p4;
+  const cleanDial = "+79654751177";
+  
+  const box = btn.nextElementSibling;
+  box.innerHTML = '📞 <a href="tel:' + cleanDial + '" style="color: #db5323; text-decoration: underline;">' + fullDisplay + '</a>';
+  box.style.display = "inline-block";
+  btn.style.display = "none";
+}
+</script>
