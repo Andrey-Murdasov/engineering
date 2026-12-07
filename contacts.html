@@ -10,8 +10,28 @@
     
     <hr style="border: 0; border-top: 2px solid #333333; margin: 20px 0;">
 
-    <h2>📞 Прямая связь</h2>
-    <p><strong>Телефон:</strong> <a href="tel:+79654751177" style="font-weight: bold; color: #db5323;">+7(965)475-11-77</a></p>
+    📞 Показать телефон для связи
+  </button>
+  <div id="phoneContainer" style="display: none; margin-top: 10px; font-size: 18px; font-weight: bold;"></div>
+</div>
+
+  <script>
+  function revealPhone() {
+    // Разбиваем номер на части, чтобы спам-парсеры не нашли его в коде
+    const p1 = "+7";
+    const p2 = " (965) "; // замените на ваши 3 цифры кода
+    const p3 = "475-";    // замените на первые 3 цифры номера
+    const p4 = "11-77";   // замените на последние 4 цифры
+    
+    const fullDisplay = p1 + p2 + p3 + p4;
+    const cleanDial = "+79654751177"; // номер слитно для набора
+    
+    const container = document.getElementById("phoneContainer");
+    container.innerHTML = 'Прямой номер: <a href="tel:' + cleanDial + '" style="color: #db5323; text-decoration: underline;">' + fullDisplay + '</a>';
+    container.style.display = "block";
+    document.getElementById("showPhoneBtn").style.display = "none";
+  }
+  </script>
     <p><strong>Мессенджеры:</strong>
     <p style="margin-bottom: 10px;"><strong>Свяжитесь со мной через мессенджер:</strong></p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
