@@ -10,29 +10,14 @@
     
     <hr style="border: 0; border-top: 2px solid #333333; margin: 20px 0;">
 
-    📞 Показать телефон для связи
-  </button>
-  <div id="phoneContainer" style="display: none; margin-top: 10px; font-size: 18px; font-weight: bold;"></div>
-</div>
-
-  <script>
-  function revealPhone() {
-    // Разбиваем номер на части, чтобы спам-парсеры не нашли его в коде
-    const p1 = "+7";
-    const p2 = " (965) "; // замените на ваши 3 цифры кода
-    const p3 = "475-";    // замените на первые 3 цифры номера
-    const p4 = "11-77";   // замените на последние 4 цифры
+    <h2>📞 Прямая связь</h2>
+    <div style="margin: 15px 0;">
+      <button id="showPhoneBtn" onclick="revealPhone()" style="padding: 10px 18px; background-color: #db5323; color: #ffffff; font-weight: bold; font-size: 16px; border: 2px solid #333333; box-shadow: 4px 4px 0px #333333; cursor: pointer;">
+        📞 Показать телефон для связи
+      </button>
+      <div id="phoneContainer" style="display: none; margin-top: 10px; font-size: 18px; font-weight: bold;"></div>
+    </div>
     
-    const fullDisplay = p1 + p2 + p3 + p4;
-    const cleanDial = "+79654751177"; // номер слитно для набора
-    
-    const container = document.getElementById("phoneContainer");
-    container.innerHTML = 'Прямой номер: <a href="tel:' + cleanDial + '" style="color: #db5323; text-decoration: underline;">' + fullDisplay + '</a>';
-    container.style.display = "block";
-    document.getElementById("showPhoneBtn").style.display = "none";
-  }
-  </script>
-    <p><strong>Мессенджеры:</strong>
     <p style="margin-bottom: 10px;"><strong>Свяжитесь со мной через мессенджер:</strong></p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
   <a href="https://t.me/murdasov_bot" target="_blank" rel="noopener" style="padding: 8px 16px; background-color: #24A1DE; color: #ffffff; text-decoration: none; font-weight: bold; border: 2px solid #333333; box-shadow: 4px 4px 0px #333333;">
@@ -52,3 +37,21 @@
     <p><strong>График работы:</strong> Пн–Сб с 09:00 до 17:00 (выходные — суббота, воскресенье). Вопросы и заявки через мессенджеры в любое время.</p>
   </div>
 </div>
+
+  <script>
+  function revealPhone() {
+    // Разбиваем номер на части, чтобы спам-парсеры не нашли его в коде
+    const p1 = "+7";
+    const p2 = " (965) "; // замените на ваши 3 цифры кода
+    const p3 = "475-";    // замените на первые 3 цифры номера
+    const p4 = "11-77";   // замените на последние 4 цифры
+    
+    const fullDisplay = p1 + p2 + p3 + p4;
+    const cleanDial = "+79654751177"; // номер слитно для набора
+    
+    const container = document.getElementById("phoneContainer");
+    container.innerHTML = 'Прямой номер: <a href="tel:' + cleanDial + '" style="color: #db5323; text-decoration: underline;">' + fullDisplay + '</a>';
+    container.style.display = "block";
+    document.getElementById("showPhoneBtn").style.display = "none";
+  }
+  </script>
