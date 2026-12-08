@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /add.html
 Disallow: /projects.json
+Disallow: /privacy.html
 
 Sitemap: https://www.murdasov-engineer.ru/sitemap.xml
