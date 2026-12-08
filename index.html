@@ -170,41 +170,6 @@
             </article>
           </div>
         
-<div style="display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: 50px; margin-bottom: 45px;">
-  
-  <div id="feedback-form" class="cta-block" style="background-color: #f5f5f5; border: 3px solid #333333; box-shadow: 8px 8px 0px #333333; padding: 30px; font-family: sans-serif; width: 100%; max-width: 830px; box-sizing: border-box;">
-      
-      <input type="hidden" name="access_key" value="b5bdde8c-45ff-4c30-b21b-d8d4b4edecb8">
-      <input type="hidden" name="subject" value="Новая заявка с сайта Инженерия Сочи">
-      <input type="hidden" name="from_name" value="Сайт Андрея Мурдасова">
-      <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-
-      <div style="display: flex; flex-direction: column; gap: 5px;">
-        <label style="font-weight: bold; color: #222; font-size: 14px; text-align: left;">Ваше имя или название компании:</label>
-        <input type="text" name="name" required style="border: 2px solid #333; padding: 8px; font-size: 16px; box-shadow: 2px 2px 0px #333; background: #fff; color: #111;" placeholder="Иван Петров">
-      </div>
-
-      <div style="display: flex; flex-direction: column; gap: 5px;">
-        <label style="font-weight: bold; color: #222; font-size: 14px; text-align: left;">Телефон или Email для связи:</label>
-        <input type="text" name="t_info" required style="border: 2px solid #333; padding: 8px; font-size: 16px; box-shadow: 2px 2px 0px #333; background: #fff; color: #111;" placeholder="+7 (999) 000-00-00 или email">
-      </div>
-
-      <div style="display: flex; flex-direction: column; gap: 5px;">
-        <label style="font-weight: bold; color: #222; font-size: 14px; text-align: left;">Описание задачи (Объект, площадь, локация в Сочи):</label>
-        <textarea name="message" rows="4" required style="border: 2px solid #333; padding: 8px; font-size: 16px; box-shadow: 2px 2px 0px #333; background: #fff; color: #111; resize: vertical;" placeholder="Мне необходим обмер / проект электрики..."></textarea>
-      </div>
-
-		<div style="display: flex; align-items: flex-start; gap: 10px; margin-top: 8px; text-align: left;">
-	     <input type="checkbox" id="privacyAgree" name="privacy_agree" required style="width: 18px; height: 18px; margin-top: 3px; cursor: pointer; accent-color: #db5323;">
-	  	 <label for="privacyAgree" style="font-size: 13px; color: #333333; line-height: 1.4; cursor: pointer;">
-   			 Я даю согласие на обработку моих персональных данных в соответствии с <a href="privacy.html" target="_blank" style="color: #db5323; text-decoration: underline; font-weight: bold;">Политикой конфиденциальности</a>.
-	 	 </label>
-		</div>
-	  
-      <button type="submit" style="background-color: #db5323; color: #ffffff; font-weight: bold; padding: 12px 24px; border: 3px solid #333333; box-shadow: 4px 4px 0px #333333; font-size: 16px; cursor: pointer; margin-top: 10px; width: fit-content;">
-        🚀 Отправить заявку инженеру
-      </button>
-    </form>
   </div>
 	
       </div>
@@ -270,8 +235,8 @@
   </div>
 </footer>
 
-<a href="#feedback-form" class="floating-cta-btn" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; width: auto; display: inline-block; background-color: #db5323; color: #ffffff; font-weight: bold; padding: 12px 20px; border: 3px solid #333333; box-shadow: 4px 4px 0px #333333; text-decoration: none; font-size: 15px;">
-  ✉️ Связаться
+<a href="contacts.html" class="floating-cta-btn" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; width: auto; display: inline-block; background-color: #db5323; color: #ffffff; font-weight: bold; padding: 12px 20px; border: 3px solid #333333; box-shadow: 4px 4px 0px #333333; text-decoration: none; font-size: 15px;">
+  📞 Связаться
 </a>
 
 <script>
@@ -289,31 +254,6 @@ function revealFooterPhone(btn) {
   box.style.display = "inline-block";
   btn.style.display = "none";
 }
-
-document.addEventListener("DOMContentLoaded", function() {
-  const form = document.querySelector("#feedback-form form");
-  if (!form) return;
-
-  const GAS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxQNNF7eUzcnGu3QPauxSAMg9QKilMJ8XNdhoBFBN9YZbUHMYzetZWkLTT6PcuPQTmeMQ/exec";
-
-  form.addEventListener("submit", function() {
-    const payload = {
-      name: (form.querySelector('[name="name"]') || {}).value || "",
-      contact: (form.querySelector('[name="contact_info"]') || {}).value || "",
-      message: (form.querySelector('[name="message"]') || {}).value || ""
-    };
-
-    if (GAS_WEBHOOK_URL.startsWith("http")) {
-      fetch(GAS_WEBHOOK_URL, {
-        method: "POST",
-        mode: "no-cors",
-        keepalive: true,
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      }).catch(function() {});
-    }
-  });
-});
 </script>
 
 <script src="js/bootstrap.bundle.min.js"></script>
