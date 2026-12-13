@@ -3,7 +3,25 @@ function applyWatermark(ctx, w, h, mode) {
   if (!mode || mode === "none") return;
 
   const wmText = "Андрей Мурдасов\n- Инженерное бюро Сочи";
-  document.getElementById('watermark').textContent = wmText;
+  const lines = wmText.split("\n");
+
+  // Вспомогательная функция: находит ширину самой длинной строки
+  function getMaxLineWidth() {
+    let maxW = 0;
+    lines.forEach(function(line) {
+      const lineW = ctx.measureText(line).width;
+      if (lineW > maxW) maxW = lineW;
+    });
+    return maxW;
+  }
+
+  // Вспомогательная функция: рисует текст в несколько строк по центру координат (x, y)
+  function drawMultilineText(x, y, lineHeight) {
+    lines.forEach(function(line, index) {
+      const offsetY = (index - (lines.length - 1) / 2) * lineHeight;
+      ctx.fillText(line, x, y + offsetY);
+    });
+  }
   
   if (mode === "badges") {
     // Режим 3: Хаотичные полупрозрачные белые плашки (как на Авито)
