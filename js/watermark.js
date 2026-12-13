@@ -2,8 +2,9 @@
 function applyWatermark(ctx, w, h, mode) {
   if (!mode || mode === "none") return;
 
-  const wmText = "Андрей Мурдасов | Сочи • @murdasov_st";
-
+  const wmText = "Андрей Мурдасов\n- Инженерное бюро Сочи";
+  document.getElementById('watermark').textContent = wmText;
+  
   if (mode === "badges") {
     // Режим 3: Хаотичные полупрозрачные белые плашки (как на Авито)
     const fontSize = Math.max(14, Math.round(w * 0.022));
