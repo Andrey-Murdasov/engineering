@@ -76,11 +76,11 @@ function applyWatermark(ctx, w, h, mode) {
       ctx.rotate(angle);
 
       // Полупрозрачная белая плашка со скруглёнными краями
-      ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
       drawRoundedBox(-boxW / 2, -boxH / 2, boxW, boxH, radius);
 
       // Тёмный контрастный текст поверх плашки
-      ctx.fillStyle = "rgba(17, 17, 17, 0.88)";
+      ctx.fillStyle = "rgba(17, 17, 17, 0.45)";
       drawMultilineText(0, 0, lineHeight);
       ctx.restore();
     });
@@ -104,10 +104,10 @@ function applyWatermark(ctx, w, h, mode) {
     const boxH = (lineHeight * lines.length) + padY * 1.4;
     const radius = Math.round(fontSize * 0.75);
 
-    ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
     drawRoundedBox(w / 2 - boxW / 2, h / 2 - boxH / 2, boxW, boxH, radius);
 
-    ctx.fillStyle = "rgba(17, 17, 17, 0.85)";
+    ctx.fillStyle = "rgba(17, 17, 17, 0.45)";
     drawMultilineText(w / 2, h / 2, lineHeight);
     ctx.restore();
     return;
