@@ -45,35 +45,74 @@ h1, h2, h3, h4, .retro-title {
 
 /* Шапка главной страницы */
 .header-section {
-  text-align: center;
-  margin-top: 25px;
+  margin-top: 35px;
   margin-bottom: 40px;
+}
+
+.hero-top-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.hero-text-col {
+  flex: 1;
+}
+
+.hero-avatar-col {
+  flex-shrink: 0;
 }
 
 .avatar-img {
   border-radius: 50%;
-  width: 120px;
-  height: 120px;
+  width: 150px;
+  height: 150px;
   object-fit: cover;
   border: 3px solid #333333;
-  box-shadow: 4px 4px 0px #333333;
-  margin-bottom: 18px;
+  box-shadow: 6px 6px 0px #333333;
+  display: block;
 }
 
 .hero-title {
   font-weight: 900;
-  font-size: 40px;
-  line-height: 1.1;
-  margin-bottom: 10px;
+  font-size: 38px;
+  line-height: 1.15;
+  margin-bottom: 12px;
+  margin-top: 0;
 }
 
 .hero-subtitle {
   font-size: 18px;
   color: #444444;
   font-weight: 700;
-  max-width: 800px;
-  margin: 0 auto 25px auto;
+  margin: 0;
 }
+
+.retro-social-buttons {
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .hero-top-flex {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 18px;
+  }
+  .avatar-img {
+    width: 120px;
+    height: 120px;
+  }
+  .hero-title {
+    font-size: 28px;
+  }
+  .retro-social-buttons {
+    text-align: center;
+  }
+}
+
 
 /* Кнопки мессенджеров и соцсетей */
 .retro-social-buttons {
