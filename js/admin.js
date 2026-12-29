@@ -112,6 +112,115 @@ async function ghApi(path, method, body) {
   return res.json();
 }
 
+// === ГЕНЕРАТОР СТАТИЧЕСКОГО HTML ДЛЯ SEO ===
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function buildCategoryHtml(projects, category) {
+  const filtered = projects.filter(p => p.category === category && !p.hidden);
+  if (!filtered.length) {
+    return '<div id="projects-container" class="projects-grid">\n  <p style="color:#666;">Примеры работ в этом разделе скоро появятся.</p>\n</div>';
+  }
+
+  const cardsHtml = filtered.map(item => {
+    const imgs = Array.isArray(item.images) ? item.images : (item.image ? [item.image] : []);
+    const mainImg = imgs[0] || "";
+    const safeTitle = escapeHtml(item.title);
+    const safeDesc = escapeHtml(item.description);
+    const safeLoc = escapeHtml(item.location);
+
+    let thumbsHtml = "";
+    if (imgs.length > 1) {
+      thumbsHtml = `<div style="display:flex; gap:6px; padding:8px 16px 0 16px; flex-wrap:wrap;">` +
+        imgs.map((src, idx) => `<img src="${src}" data-idx="${idx}" style="width:44px; height:34px; object-fit:cover; border:2px solid #333; cursor:pointer;" alt="${safeTitle} — фото ${idx + 1}" loading="lazy">`).join("") +
+        `</div>`;
+    }
+
+    const videoBtnHtml = item.video
+      ? `<a href="${escapeHtml(item.video)}" target="_blank" rel="noopener" class="retro-btn" style="background:#f7e83e;color:#111;margin-bottom:12px;text-align:center;width:100%;">▶️ Смотреть видеообзор</a>`
+      : "";
+
+    return `
+      <div class="project-card">
+        <div class="project-thumb-wrap">
+          <img class="main-card-img" src="${mainImg}" alt="${safeTitle}" loading="lazy">
+        </div>
+        ${thumbsHtml}
+        <div class="project-body">
+          <div>
+            <div class="project-title">${safeTitle}</div>
+            <div class="project-desc">${safeDesc}</div>
+          </div>
+          <div>
+            ${videoBtnHtml}
+            <div class="project-meta">
+              ${safeLoc ? `📍 ${safeLoc}` : ""}
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }).join("\n");
+
+  return `<div id="projects-container" class="projects-grid">${cardsHtml}\n</div>`;
+}
+
+async function syncStaticPages(projects, categories) {
+  const uniqueCats = [...new Set(categories)].filter(Boolean);
+  for (const cat of uniqueCats) {
+    const fileName = cat + ".html";
+    showStatus("⏳ Обновляю HTML-страницу " + fileName + " для поисковиков...", "status-load");
+    const fileData = await ghApi(fileName, "GET");
+    const binStr = atob(fileData.content.replace(/\s/g, ""));
+    const bytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+    const htmlContent = new TextDecoder("utf-8").decode(bytes);
+
+    const startTag = "<!-- PROJECTS_START -->";
+    const endTag = "<!-- PROJECTS_END -->";
+    const startIdx = htmlContent.indexOf(startTag);
+    const endIdx = htmlContent.indexOf(endTag);
+
+    if (startIdx === -1 || endIdx === -1) {
+      throw new Error("В файле " + fileName + " не найдены метки PROJECTS_START / PROJECTS_END!");
+    }
+
+    const generatedBlock = startTag + "\n" + buildCategoryHtml(projects, cat) + "\n      " + endTag;
+    const updatedHtml = htmlContent.slice(0, startIdx) + generatedBlock + htmlContent.slice(endIdx + endTag.length);
+
+    const encodedBytes = new TextEncoder().encode(updatedHtml);
+    let binary = "";
+    for (let i = 0; i < encodedBytes.length; i++) binary += String.fromCharCode(encodedBytes[i]);
+    const updatedBase64 = btoa(binary);
+
+    await ghApi(fileName, "PUT", {
+      message: "Sync static portfolio in " + fileName,
+      content: updatedBase64,
+      sha: fileData.sha
+    });
+  }
+}
+
+window.syncAllPagesManual = async function() {
+  try {
+    showStatus("⏳ Загружаю базу проектов и обновляю все 4 страницы...", "status-load");
+    const existing = await ghApi("projects.json", "GET");
+    const binStr = atob(existing.content.replace(/\s/g, ""));
+    const bytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+    const projects = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+
+    await syncStaticPages(projects, ["obmer", "electrika", "avtonomka", "remont"]);
+    showStatus("✅ Все 4 страницы успешно обновлены из projects.json!", "status-ok");
+  } catch (err) {
+    showStatus("❌ " + err.message, "status-err");
+  }
+};
+
 let selectedFiles = []; // Элементы вида { file: File|null, preview: string, existingPath: string|null }
 let editingIndex = null; // null = новый проект, число = индекс редактируемого проекта
 
@@ -251,8 +360,11 @@ document.getElementById("project-form").addEventListener("submit", async functio
       projects = [];
     }
 
+    const oldCategory = editingIndex !== null ? projects[editingIndex].category : null;
+    const newCategory = document.getElementById("p-category").value;
+
     const projectData = {
-      category: document.getElementById("p-category").value,
+      category: newCategory,
       title: document.getElementById("p-title").value.trim(),
       location: document.getElementById("p-location").value.trim(),
       description: document.getElementById("p-desc").value.trim(),
@@ -273,6 +385,7 @@ document.getElementById("project-form").addEventListener("submit", async functio
     if (sha) putBody.sha = sha;
 
     await ghApi("projects.json", "PUT", putBody);
+    await syncStaticPages(projects, [oldCategory, newCategory]);
 
     const wasEdit = editingIndex !== null;
     cancelEdit();
@@ -341,9 +454,11 @@ async function moveProject(index, newCategory) {
   try {
     const existing = await ghApi("projects.json", "GET");
     const projects = JSON.parse(decodeURIComponent(escape(atob(existing.content))));
+    const oldCategory = projects[index].category;
     projects[index].category = newCategory;
     const updatedBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(projects, null, 2))));
     await ghApi("projects.json", "PUT", { message: "Move project", content: updatedBase64, sha: existing.sha });
+    await syncStaticPages(projects, [oldCategory, newCategory]);
     showStatus("✅ Проект перенесён!", "status-ok");
     loadManageList();
   } catch (err) {
@@ -359,6 +474,7 @@ async function toggleHideProject(index) {
     projects[index].hidden = !projects[index].hidden;
     const updatedBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(projects, null, 2))));
     await ghApi("projects.json", "PUT", { message: "Toggle visibility", content: updatedBase64, sha: existing.sha });
+    await syncStaticPages(projects, [projects[index].category]);
     showStatus(projects[index].hidden ? "🙈 Проект скрыт с сайта!" : "👁️ Проект снова виден!", "status-ok");
     loadManageList();
   } catch (err) {
@@ -372,9 +488,11 @@ async function deleteProject(index) {
   try {
     const existing = await ghApi("projects.json", "GET");
     const projects = JSON.parse(decodeURIComponent(escape(atob(existing.content))));
+    const deletedCategory = projects[index].category;
     projects.splice(index, 1);
     const updatedBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(projects, null, 2))));
     await ghApi("projects.json", "PUT", { message: "Delete project", content: updatedBase64, sha: existing.sha });
+    await syncStaticPages(projects, [deletedCategory]);
     showStatus("✅ Проект удалён!", "status-ok");
     loadManageList();
   } catch (err) {
@@ -411,7 +529,8 @@ async function reorderProject(index, direction) {
 
     const updatedBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(projects, null, 2))));
     await ghApi("projects.json", "PUT", { message: "Reorder projects", content: updatedBase64, sha: existing.sha });
-
+    await syncStaticPages(projects, [currentCat]);
+    
     showStatus("✅ Порядок обновлён! На сайте изменится через 30 сек.", "status-ok");
     loadManageList();
   } catch (err) {
