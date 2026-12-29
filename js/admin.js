@@ -102,7 +102,10 @@ async function ghApi(path, method, body) {
     }
   };
   if (body) opts.body = JSON.stringify(body);
-  const res = await fetch(API_BASE + path, opts);
+  const url = (!method || method === "GET")
+    ? API_BASE + path + "?t=" + Date.now()
+    : API_BASE + path;
+  const res = await fetch(url, opts);
   if (res.status === 401) {
     localStorage.removeItem(TOKEN_KEY);
     setGateState(false);
